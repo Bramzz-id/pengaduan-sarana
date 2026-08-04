@@ -8,26 +8,29 @@ use Illuminate\Support\Facades\Auth;
 class AuthController extends Controller
 {
     public function login(Request $request) {
-        $credentials = $request->validate([
-            'username' => 'required',
-            'password' => 'required',
-        ]);
+    $credentials = $request->validate([
+        'username' => 'required',
+        'password' => 'required',
+    ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            $user = Auth::user();
+    // Paksa username ke huruf kecil agar cocok dengan data pendaftaran
+    $credentials['username'] = strtolower($credentials['username']);
 
-            if ($user->role === 'admin') {
-                return redirect()->intended('/admin');
-            }
-            return redirect()->intended('/siswa');
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
+        $user = Auth::user();
+
+        if ($user->role === 'admin') {
+            return redirect()->intended('/admin');
         }
-
-        return back()->withErrors([
-            'login' => 'Username atau Password tidak sesuai dengan data kami.',
-        ])->onlyInput('username');
+        return redirect()->intended('/siswa');
     }
-    
+
+    return back()->withErrors([
+        'login' => 'Username atau Password tidak sesuai dengan data kami.',
+    ])->onlyInput('username');
+}
+
     public function logout(Request $request) {
         Auth::logout();
         $request->session()->invalidate();

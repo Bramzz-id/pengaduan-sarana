@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="h-screen flex items-center justify-center bg-gray-50">
-    
+
     <div class="bg-white p-10 rounded-2xl shadow-xl w-full max-w-md border border-gray-100">
 
         <div class="text-center mb-8">
@@ -16,7 +16,7 @@
             </h2>
             <p class="text-gray-500 text-sm">Lengkapi data untuk mulai beraspirasi</p>
         </div>
-        
+
         @if ($errors->any())
             <div class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
                 <ul class="list-disc list-inside text-red-700 text-sm">
@@ -29,7 +29,7 @@
 
         <form action="{{ route('register') }}" method="POST" class="space-y-5">
             @csrf
-            
+
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap</label>
                 <div class="relative">
@@ -50,10 +50,10 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                         </svg>
                     </div>
-                    <input type="text" name="username" oninput="this.value = this.value.replace(/\s+/g, '')" value="{{ old('username') }}" class="lowercase w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none" placeholder="Buat username unik" required>
+                    <input type="text" name="username" oninput="this.value = this.value.replace(/\s+/g, '').toLowerCase()" autocapitalize="none" autocomplete="off" value="{{ old('username') }}" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none" placeholder="Buat username unik" required>
                 </div>
             </div>
-            
+
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
                 <div class="relative">
@@ -65,14 +65,14 @@
                     <input type="password" name="password" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none" placeholder="Minimal 5 karakter" required>
                 </div>
             </div>
-            
+
             <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center">
                 <span>Daftar Sekarang</span>
             </button>
 
             <div class="pt-4 text-center border-t border-gray-100">
                 <p class="text-sm text-gray-600">
-                    Sudah punya akun? 
+                    Sudah punya akun?
                     <a href="/login" class="text-blue-600 font-bold hover:underline">Masuk di sini</a>
                 </p>
             </div>

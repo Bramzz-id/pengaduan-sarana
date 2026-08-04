@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Aspirasi Siswa</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="h-screen flex items-center justify-center overflow-hidden">
-    <!-- 1.LOGIN -->
+<body class="h-screen flex items-center justify-center bg-gray-50 overflow-hidden">
+    <!-- LOGIN CARD -->
     <div class="relative z-10 glass-effect p-10 rounded-2xl shadow-2xl w-full max-w-md float-animation">
 
         <!-- Title -->
@@ -15,7 +17,7 @@
             </h2>
             <p class="text-gray-600 text-sm">Masuk untuk menyampaikan aspirasi Anda</p>
         </div>
-        
+
         <!-- Error Message -->
         @if($errors->has('login'))
             <div class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-lg animate-pulse">
@@ -28,7 +30,7 @@
         <!-- Form login -->
         <form action="/login" method="POST" class="space-y-6">
             @csrf
-            
+
             <!-- Username Input -->
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
@@ -38,10 +40,10 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                         </svg>
                     </div>
-                    <input type="text" name="username" oninput="this.value = this.value.replace(/\s+/g, '')" class="lowercase w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:ring-4 focus:ring-purple-100 transition-all duration-200 input-focus outline-none" placeholder="Masukkan username" required>
+                    <input type="text" name="username" oninput="this.value = this.value.replace(/\s+/g, '').toLowerCase()" autocapitalize="none" autocomplete="off" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:ring-4 focus:ring-purple-100 transition-all duration-200 input-focus outline-none" placeholder="Masukkan username" required>
                 </div>
             </div>
-            
+
             <!-- Password Input -->
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
@@ -54,7 +56,7 @@
                     <input type="password" name="password" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:ring-4 focus:ring-purple-100 transition-all duration-200 input-focus outline-none" placeholder="Masukkan password" required>
                 </div>
             </div>
-            
+
             <!-- Login Button -->
             <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 flex items-center justify-center space-x-2">
                 <span>Masuk</span>
@@ -62,7 +64,7 @@
 
              <div class="pt-4 text-center border-t border-gray-100">
                 <p class="text-sm text-gray-600">
-                    Belum punya akun? 
+                    Belum punya akun?
                     <a href="/register" class="text-blue-600 font-bold hover:underline">Daftar di sini</a>
                 </p>
             </div>
