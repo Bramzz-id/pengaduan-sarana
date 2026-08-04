@@ -16,10 +16,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
-        \App\Models\User::updateOrCreate (
+        \App\Models\User::updateOrCreate(
             ['username' => 'admin'],
             [
-                'name' => 'Admin',
+                'name' => 'admin',
                 'password' => bcrypt('admin123'),
                 'role' => 'admin'
             ]
