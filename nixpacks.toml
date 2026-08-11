@@ -1,8 +1,5 @@
-[providers]
-providers = ["php", "node"]
+[variables]
+NIXPACKS_PHP_EXTENSIONS = "pdo_mysql, pdo, mysqli"
 
 [phases.install]
 cmds = ["composer install --no-dev --optimize-autoloader --ignore-platform-reqs"]
-
-[phases.setup]
-nixPkgs = ["php82Extensions.pdo_mysql", "php82Extensions.pdo"]
